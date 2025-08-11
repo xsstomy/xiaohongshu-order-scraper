@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Android无线调试配对</title>
+    <meta charset="utf-8">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            max-width: 500px;
+            margin: 0 auto;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .qr-code {
+            margin: 20px 0;
+        }
+        .info {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+        .steps {
+            text-align: left;
+            margin: 20px 0;
+        }
+        .steps li {
+            margin: 8px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🍓 Android无线调试配对</h1>
+        
+        <div class="qr-code">
+            <img src="https://chart.googleapis.com/chart?chs=300x300&cht=qr&chl=WIFI:T:nopass;S:adb-192.168.3.6-37000;;" alt="配对二维码" />
+        </div>
+        
+        <div class="info">
+            <strong>配对信息</strong><br>
+            IP地址: 192.168.3.6<br>
+            端口: 37000
+        </div>
+        
+        <div class="steps">
+            <h3>📋 操作步骤:</h3>
+            <ol>
+                <li>在Android手机上打开 <strong>设置 → 开发者选项 → 无线调试</strong></li>
+                <li>点击 <strong>"使用二维码配对设备"</strong></li>
+                <li>用手机摄像头扫描上方的二维码</li>
+                <li>等待配对完成</li>
+            </ol>
+        </div>
+        
+        <p><small>⚠️ 请确保手机和电脑在同一WiFi网络</small></p>
+    </div>
+</body>
+</html>

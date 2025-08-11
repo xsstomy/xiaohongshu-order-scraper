@@ -1,0 +1,39 @@
+{
+  "extraction_time": "2025-08-10T15:06:16.604117",
+  "total_products": 3,
+  "products": [
+    {
+      "product_id": "7f7442f6",
+      "product_name": "BHA? A QRWASED  (Q maseneta Dem ,____________________ TaN",
+      "price": 0.0,
+      "sales_count": 0,
+      "like_count": 0,
+      "comment_count": 0,
+      "icon_path": "data/product_icons/product_7f7442f6.png",
+      "position_in_list": 1,
+      "collection_time": "2025-08-10T15:06:16.065130"
+    },
+    {
+      "product_id": "e1f23f42",
+      "product_name": "4  Slee  ees (241  ERB MSHI  ian GH1584  HAA RS FV AA  SRR ise",
+      "price": 0.0,
+      "sales_count": 0,
+      "like_count": 0,
+      "comment_count": 0,
+      "icon_path": "data/product_icons/product_e1f23f42.png",
+      "position_in_list": 2,
+      "collection_time": "2025-08-10T15:06:16.360255"
+    },
+    {
+      "product_id": "04f71bb3",
+      "product_name": "AY Krad  SS He Bon tee",
+      "price": 0.0,
+      "sales_count": 0,
+      "like_count": 0,
+      "comment_count": 0,
+      "icon_path": "data/product_icons/product_04f71bb3.png",
+      "position_in_list": 3,
+      "collection_time": "2025-08-10T15:06:16.603618"
+    }
+  ]
+}

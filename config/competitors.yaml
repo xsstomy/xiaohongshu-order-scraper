@@ -1,0 +1,47 @@
+# 竞争对手小红书店铺配置文件
+# 用于批量采集竞争对手店铺数据
+
+competitors:
+  # 竞争对手列表 - 可根据需要添加更多
+  - xiaohongshu_id: "26960695241"
+    name: "测试竞争对手A"
+    category: "测试"
+    priority: 1
+    status: "active"
+    notes: "测试用的小红书号"
+    created_at: "2025-08-09"
+    last_collected: null
+    
+  - xiaohongshu_id: "6225633969"
+    name: "竞争对手B"
+    category: "美妆"
+    priority: 2
+    status: "active"
+    notes: "美妆类竞争对手"
+    created_at: "2025-08-10"
+    last_collected: null
+    
+ 
+
+# 采集配置
+collection_settings:
+  # 每个竞争对手的采集间隔（秒）
+  collection_interval: 30
+  
+  # 采集的数据类型
+  collect_types:
+    - shop_basic_info     # 店铺基本信息
+    - shop_metrics        # 运营数据（粉丝数、获赞数等）
+    - product_list        # 商品列表
+    - recent_content      # 最新内容
+    - content_metrics     # 内容互动数据
+  
+  # 采集深度设置
+  max_products: 50        # 最多采集商品数
+  max_contents: 20        # 最多采集内容数
+  scroll_attempts: 10     # 最大滚动次数
+  
+  # 输出设置
+  output_format: "json"   # 输出格式: json, csv, xlsx
+  save_screenshots: true  # 是否保存截图
+  save_to_database: true  # 是否保存到数据库

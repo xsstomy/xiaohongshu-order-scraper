@@ -1,0 +1,470 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>🍓 Android无线调试配对 - 终极版</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #333;
+        }
+        
+        .header h1 {
+            margin: 0;
+            font-size: 2.5em;
+            font-weight: 300;
+        }
+        
+        .header p {
+            margin: 10px 0;
+            color: #666;
+            font-size: 1.1em;
+        }
+        
+        .connection-info {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .connection-info h3 {
+            margin-top: 0;
+        }
+        
+        .connection-details {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 15px;
+        }
+        
+        .connection-details div {
+            text-align: center;
+        }
+        
+        .format-section {
+            border: 2px solid #e3f2fd;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            background: #fafafa;
+        }
+        
+        .format-section h3 {
+            color: #1976d2;
+            margin-top: 0;
+            font-size: 1.4em;
+        }
+        
+        .description {
+            color: #666;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+        
+        .qr-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .qr-option {
+            text-align: center;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .qr-option h4 {
+            margin: 0 0 15px 0;
+            color: #333;
+            font-size: 0.9em;
+        }
+        
+        .qr-image {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+        
+        .data-info {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+        
+        .data-info h4 {
+            margin: 0 0 10px 0;
+            color: #495057;
+        }
+        
+        .data-info code {
+            background: #e9ecef;
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-family: 'Monaco', 'Menlo', monospace;
+            font-size: 0.9em;
+            word-break: break-all;
+            display: block;
+        }
+        
+        .instructions {
+            background: #e8f5e8;
+            border: 1px solid #c3e6c3;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 30px 0;
+        }
+        
+        .instructions h3 {
+            color: #2e7d32;
+            margin-top: 0;
+        }
+        
+        .instructions ol {
+            margin: 15px 0;
+            padding-left: 20px;
+        }
+        
+        .instructions li {
+            margin: 8px 0;
+            line-height: 1.5;
+        }
+        
+        .tips {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .tips h3 {
+            color: #856404;
+            margin-top: 0;
+        }
+        
+        .format-selector {
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .format-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin: 5px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+        
+        .format-btn:hover {
+            background: #5a67d8;
+            transform: translateY(-2px);
+        }
+        
+        .format-btn.active {
+            background: #764ba2;
+        }
+        
+        @media (max-width: 768px) {
+            .container { padding: 20px; }
+            .qr-options { grid-template-columns: 1fr; }
+            .connection-details { flex-direction: column; gap: 10px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🍓 Android无线调试配对</h1>
+            <p>终极版 - 多格式支持，确保成功连接</p>
+        </div>
+        
+        <div class="connection-info">
+            <h3>📡 连接信息</h3>
+            <div class="connection-details">
+                <div>
+                    <strong>IP地址</strong><br>
+                    192.168.3.6
+                </div>
+                <div>
+                    <strong>端口</strong><br>
+                    37000
+                </div>
+                <div>
+                    <strong>完整地址</strong><br>
+                    192.168.3.6:37000
+                </div>
+            </div>
+        </div>
+        
+        <div class="format-selector">
+            <p><strong>快速导航:</strong></p>
+            <button class="format-btn" onclick="scrollToFormat(1)">简单格式</button><button class="format-btn" onclick="scrollToFormat(2)">完整地址</button><button class="format-btn" onclick="scrollToFormat(3)">ADB协议</button><button class="format-btn" onclick="scrollToFormat(4)">Android调试</button><button class="format-btn" onclick="scrollToFormat(5)">服务发现</button>
+        </div>
+        
+        <div class="instructions">
+            <h3>📋 配对步骤</h3>
+            <ol>
+                <li>在Android手机上打开 <strong>设置 → 开发者选项 → 无线调试</strong></li>
+                <li>确保无线调试功能已<strong>开启</strong></li>
+                <li>点击 <strong>"使用二维码配对设备"</strong></li>
+                <li>从下方选择一个格式，扫描对应的二维码</li>
+                <li>如果第一个格式不工作，尝试其他格式</li>
+                <li>配对成功后，返回此页面确认连接状态</li>
+            </ol>
+        </div>
+        
+        
+            <div class="format-section" id="format1">
+                <h3>格式 1: 简单格式</h3>
+                <p class="description">最简单的IP:端口格式，适合大多数情况</p>
+                
+                <div class="qr-options">
+                    <div class="qr-option">
+                        <h4>Google Chart API</h4>
+                        <img src="https://chart.googleapis.com/chart?chs=200x200&cht=qr&chl=192.168.3.6%3A37000" 
+                             alt="Google二维码" class="qr-image" 
+                             onerror="this.parentElement.style.display='none'" />
+                    </div>
+                    
+                    <div class="qr-option">
+                        <h4>QR Server API</h4>
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=192.168.3.6%3A37000" 
+                             alt="QR Server二维码" class="qr-image"
+                             onerror="this.parentElement.style.display='none'" />
+                    </div>
+                    
+                    <div class="qr-option">
+                        <h4>Quick Chart API</h4>
+                        <img src="https://quickchart.io/qr?text=192.168.3.6%3A37000&size=200" 
+                             alt="Quick Chart二维码" class="qr-image"
+                             onerror="this.parentElement.style.display='none'" />
+                    </div>
+                </div>
+                
+                <div class="data-info">
+                    <h4>配对数据:</h4>
+                    <code>192.168.3.6:37000</code>
+                </div>
+            </div>
+            
+            <div class="format-section" id="format2">
+                <h3>格式 2: 完整地址</h3>
+                <p class="description">TCP协议格式，某些设备可能需要</p>
+                
+                <div class="qr-options">
+                    <div class="qr-option">
+                        <h4>Google Chart API</h4>
+                        <img src="https://chart.googleapis.com/chart?chs=200x200&cht=qr&chl=tcp%3A//192.168.3.6%3A37000" 
+                             alt="Google二维码" class="qr-image" 
+                             onerror="this.parentElement.style.display='none'" />
+                    </div>
+                    
+                    <div class="qr-option">
+                        <h4>QR Server API</h4>
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=tcp%3A//192.168.3.6%3A37000" 
+                             alt="QR Server二维码" class="qr-image"
+                             onerror="this.parentElement.style.display='none'" />
+                    </div>
+                    
+                    <div class="qr-option">
+                        <h4>Quick Chart API</h4>
+                        <img src="https://quickchart.io/qr?text=tcp%3A//192.168.3.6%3A37000&size=200" 
+                             alt="Quick Chart二维码" class="qr-image"
+                             onerror="this.parentElement.style.display='none'" />
+                    </div>
+                </div>
+                
+                <div class="data-info">
+                    <h4>配对数据:</h4>
+                    <code>tcp://192.168.3.6:37000</code>
+                </div>
+            </div>
+            
+            <div class="format-section" id="format3">
+                <h3>格式 3: ADB协议</h3>
+                <p class="description">ADB专用协议格式</p>
+                
+                <div class="qr-options">
+                    <div class="qr-option">
+                        <h4>Google Chart API</h4>
+                        <img src="https://chart.googleapis.com/chart?chs=200x200&cht=qr&chl=adb%3A//192.168.3.6%3A37000" 
+                             alt="Google二维码" class="qr-image" 
+                             onerror="this.parentElement.style.display='none'" />
+                    </div>
+                    
+                    <div class="qr-option">
+                        <h4>QR Server API</h4>
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=adb%3A//192.168.3.6%3A37000" 
+                             alt="QR Server二维码" class="qr-image"
+                             onerror="this.parentElement.style.display='none'" />
+                    </div>
+                    
+                    <div class="qr-option">
+                        <h4>Quick Chart API</h4>
+                        <img src="https://quickchart.io/qr?text=adb%3A//192.168.3.6%3A37000&size=200" 
+                             alt="Quick Chart二维码" class="qr-image"
+                             onerror="this.parentElement.style.display='none'" />
+                    </div>
+                </div>
+                
+                <div class="data-info">
+                    <h4>配对数据:</h4>
+                    <code>adb://192.168.3.6:37000</code>
+                </div>
+            </div>
+            
+            <div class="format-section" id="format4">
+                <h3>格式 4: Android调试</h3>
+                <p class="description">Android官方调试格式</p>
+                
+                <div class="qr-options">
+                    <div class="qr-option">
+                        <h4>Google Chart API</h4>
+                        <img src="https://chart.googleapis.com/chart?chs=200x200&cht=qr&chl=android-debug%3A//192.168.3.6%3A37000" 
+                             alt="Google二维码" class="qr-image" 
+                             onerror="this.parentElement.style.display='none'" />
+                    </div>
+                    
+                    <div class="qr-option">
+                        <h4>QR Server API</h4>
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=android-debug%3A//192.168.3.6%3A37000" 
+                             alt="QR Server二维码" class="qr-image"
+                             onerror="this.parentElement.style.display='none'" />
+                    </div>
+                    
+                    <div class="qr-option">
+                        <h4>Quick Chart API</h4>
+                        <img src="https://quickchart.io/qr?text=android-debug%3A//192.168.3.6%3A37000&size=200" 
+                             alt="Quick Chart二维码" class="qr-image"
+                             onerror="this.parentElement.style.display='none'" />
+                    </div>
+                </div>
+                
+                <div class="data-info">
+                    <h4>配对数据:</h4>
+                    <code>android-debug://192.168.3.6:37000</code>
+                </div>
+            </div>
+            
+            <div class="format-section" id="format5">
+                <h3>格式 5: 服务发现</h3>
+                <p class="description">基于mDNS服务发现的格式</p>
+                
+                <div class="qr-options">
+                    <div class="qr-option">
+                        <h4>Google Chart API</h4>
+                        <img src="https://chart.googleapis.com/chart?chs=200x200&cht=qr&chl=%7B%22service%22%3A%22_adb-tls-pairing._tcp%22%2C%22host%22%3A%22192.168.3.6%22%2C%22port%22%3A37000%2C%22type%22%3A%22adb_pairing%22%7D" 
+                             alt="Google二维码" class="qr-image" 
+                             onerror="this.parentElement.style.display='none'" />
+                    </div>
+                    
+                    <div class="qr-option">
+                        <h4>QR Server API</h4>
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=%7B%22service%22%3A%22_adb-tls-pairing._tcp%22%2C%22host%22%3A%22192.168.3.6%22%2C%22port%22%3A37000%2C%22type%22%3A%22adb_pairing%22%7D" 
+                             alt="QR Server二维码" class="qr-image"
+                             onerror="this.parentElement.style.display='none'" />
+                    </div>
+                    
+                    <div class="qr-option">
+                        <h4>Quick Chart API</h4>
+                        <img src="https://quickchart.io/qr?text=%7B%22service%22%3A%22_adb-tls-pairing._tcp%22%2C%22host%22%3A%22192.168.3.6%22%2C%22port%22%3A37000%2C%22type%22%3A%22adb_pairing%22%7D&size=200" 
+                             alt="Quick Chart二维码" class="qr-image"
+                             onerror="this.parentElement.style.display='none'" />
+                    </div>
+                </div>
+                
+                <div class="data-info">
+                    <h4>配对数据:</h4>
+                    <code>{"service":"_adb-tls-pairing._tcp","host":"192.168.3.6","port":37000,"type":"adb_pairing"}</code>
+                </div>
+            </div>
+            
+        
+        <div class="tips">
+            <h3>💡 使用技巧</h3>
+            <ul>
+                <li><strong>推荐顺序:</strong> 先尝试"简单格式"，再尝试其他格式</li>
+                <li><strong>网络要求:</strong> 确保手机和电脑在同一WiFi网络</li>
+                <li><strong>多个API:</strong> 如果一个二维码服务无法访问，尝试同格式的其他API</li>
+                <li><strong>配对超时:</strong> 如果配对失败，重新生成配对码并刷新此页面</li>
+                <li><strong>手动备选:</strong> 二维码都无法使用时，可以使用手动配对码方式</li>
+            </ul>
+        </div>
+        
+        <div style="text-align: center; margin-top: 30px;">
+            <button onclick="window.location.reload()" style="padding: 15px 30px; font-size: 16px; background: #28a745; color: white; border: none; border-radius: 25px; cursor: pointer;">
+                🔄 刷新页面
+            </button>
+        </div>
+        
+        <div style="text-align: center; margin-top: 20px; color: #666; font-size: 12px;">
+            <p>Android无线调试配对工具 - 如遇问题请查看项目文档</p>
+        </div>
+    </div>
+    
+    <script>
+        function scrollToFormat(formatNum) {
+            const element = document.getElementById('format' + formatNum);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                
+                // 高亮显示
+                element.style.border = '3px solid #ff9800';
+                setTimeout(() => {
+                    element.style.border = '2px solid #e3f2fd';
+                }, 2000);
+            }
+        }
+        
+        // 简单的网络状态检测
+        function checkNetworkStatus() {
+            const images = document.querySelectorAll('.qr-image');
+            let loadedCount = 0;
+            
+            images.forEach(img => {
+                img.onload = () => loadedCount++;
+                img.onerror = () => {
+                    img.parentElement.style.opacity = '0.5';
+                    img.parentElement.innerHTML += '<p style="color: red; font-size: 12px;">⚠️ 服务不可用</p>';
+                };
+            });
+        }
+        
+        // 页面加载完成后执行
+        window.addEventListener('load', checkNetworkStatus);
+    </script>
+</body>
+</html>

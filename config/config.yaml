@@ -1,0 +1,135 @@
+# 小红书数据采集系统配置文件
+
+# 设备配置
+device:
+  platform: "Android"
+  device_name: "V2055A"  # VIVO真机
+  platform_version: "14"
+  udid: "adb-958799630000503-j7Q7mn._adb-tls-connect._tcp"
+  app_package: "com.xingin.xhs"
+  app_activity: ".index.v2.IndexActivityV2"
+  automation_name: "UiAutomator2"
+  no_reset: true           # 保持应用数据和登录状态
+  full_reset: false
+  dont_stop_app_on_reset: true  # 不在重置时停止应用
+
+# Appium服务配置  
+appium:
+  server_url: "http://localhost:4723"
+  implicit_wait: 10          # 隐式等待时间
+  command_timeout: 300       # 增加命令超时时间（防止长时间操作会话超时）
+  new_command_timeout: 180   # 增加新命令超时时间（防止会话被过早清理）
+
+# OCR配置
+ocr:
+  engine: "tesseract"
+  language: "chi_sim"  # 使用项目内中文简体语言包
+  confidence_threshold: 0.6  # 降低阈值提高召回率
+  config: "--psm 6"  # 适合多行文本的商品信息
+
+# 计算机视觉配置
+vision:
+  screenshot_format: "PNG"
+  template_matching_threshold: 0.8
+  resize_factor: 1.0
+
+# 数据采集配置
+collection:
+  delay_range: [2, 8]  # 操作延迟范围（秒）
+  retry_count: 3
+  batch_size: 10
+  max_scroll_attempts: 10
+  page_load_timeout: 30
+
+# 反检测配置
+anti_detection:
+  human_behavior: true
+  random_scroll: true
+  random_pause: true
+  swipe_variation: 0.2  # 滑动轨迹变化率
+  click_variation: 5    # 点击位置变化像素
+
+# 数据存储配置
+storage:
+  database_url: "sqlite:///xiaohongshu_data.db"
+  backup_enabled: true
+  backup_interval: 86400  # 24小时
+  data_retention_days: 90
+
+# 日志配置
+logging:
+  level: "INFO"
+  file_path: "logs/collector.log"
+  max_file_size: "10MB"
+  backup_count: 5
+  format: "{time:YYYY-MM-DD HH:mm:ss} | {level} | {name} | {message}"
+
+# 任务调度配置
+scheduler:
+  default_interval: 3600  # 默认1小时间隔
+  max_concurrent_tasks: 3
+  task_timeout: 1800      # 30分钟超时
+
+# 通知配置
+notification:
+  enabled: false
+  webhook_url: ""
+  email_config:
+    smtp_server: ""
+    smtp_port: 587
+    username: ""
+    password: ""
+    recipients: []
+
+# 导航配置
+navigation:
+  return_to_home: true          # 是否在采集完成后返回首页
+  back_key_count: 4             # 返回键按几次
+  back_key_interval: 1          # 返回键间隔时间（秒）
+
+# UI坐标配置 (VIVO V2055A专用)
+coordinates:
+  # 调试模式配置
+  debug:
+    enabled: true                    # 是否启用调试模式
+    mark_duration: 2                 # 标记显示时长(秒)
+    mark_color: "red"               # 标记颜色
+    mark_size: 20                   # 标记大小(像素)
+    screenshot_after_click: true     # 点击后是否截图
+    save_marked_screenshots: true    # 是否保存带标记的截图
+    disable_screenshots: false       # 完全禁用截图功能（避免超时问题）
+
+  # 搜索流程坐标
+  search_flow:
+    search_button:
+      primary: [1000, 146]             # 主搜索按钮坐标
+      backup: [980, 146]              # 备用搜索按钮坐标
+      description: "首页右上角搜索按钮"
+    
+    search_execute_button:
+      primary: [986, 150]              # 搜索页面搜索按钮坐标
+      backup: [970, 156]               # 备用搜索按钮坐标
+      description: "搜索页面搜索按钮"
+    
+    user_tab:
+      primary: [325, 280]            # 搜索结果页用户标签
+      description: "搜索结果页用户标签"
+    
+    user_entry:
+      primary: [240, 480]            # 用户信息条目区域
+      backup: [200, 450]             # 备用用户条目坐标
+      description: "用户信息条目区域"
+
+  # 用户主页坐标
+  user_profile:
+    shop_button:
+      primary: [360, 1278]             # 用户主页店铺按钮
+      backup: [176, 1228]             # 备用店铺按钮坐标
+      description: "用户主页店铺按钮"
+
+  # 店铺页面坐标
+  shop_page:
+    sales_sort_button:
+      primary: [243, 760]            # 店铺页销量排序按钮
+      backup: [217, 745]             # 备用销量排序坐标
+      description: "店铺页销量排序按钮"

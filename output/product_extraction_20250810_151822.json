@@ -1,0 +1,39 @@
+{
+  "extraction_time": "2025-08-10T15:18:22.777865",
+  "total_products": 3,
+  "products": [
+    {
+      "product_id": "afced173",
+      "product_name": "ic or ers",
+      "price": 0.0,
+      "sales_count": 0,
+      "like_count": 0,
+      "comment_count": 0,
+      "icon_path": "data/product_icons/product_afced173.png",
+      "position_in_list": 1,
+      "collection_time": "2025-08-10T15:18:22.339511"
+    },
+    {
+      "product_id": "33ee96d7",
+      "product_name": "eee",
+      "price": 0.0,
+      "sales_count": 0,
+      "like_count": 0,
+      "comment_count": 0,
+      "icon_path": "data/product_icons/product_33ee96d7.png",
+      "position_in_list": 2,
+      "collection_time": "2025-08-10T15:18:22.557131"
+    },
+    {
+      "product_id": "1358dc47",
+      "product_name": "a",
+      "price": 0.0,
+      "sales_count": 0,
+      "like_count": 0,
+      "comment_count": 0,
+      "icon_path": "data/product_icons/product_1358dc47.png",
+      "position_in_list": 3,
+      "collection_time": "2025-08-10T15:18:22.777209"
+    }
+  ]
+}

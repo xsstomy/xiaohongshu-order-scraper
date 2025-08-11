@@ -1,0 +1,147 @@
+2025-08-09 13:53:03 | INFO | src.utils.logger | 日志系统初始化完成
+2025-08-09 13:53:03 | INFO | __main__ | === 小红书数据采集系统启动 ===
+2025-08-09 13:53:03 | INFO | __main__ | 开始系统测试...
+2025-08-09 13:53:03 | INFO | __main__ | 设备配置加载成功: Android Emulator
+2025-08-09 13:53:05 | ERROR | src.automation.appium_controller | 连接Appium服务器失败: HTTPConnectionPool(host='localhost', port=4723): Max retries exceeded with url: /session (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x1064b03d0>: Failed to establish a new connection: [Errno 61] Connection refused'))
+2025-08-09 13:53:05 | WARNING | __main__ | Appium连接测试失败
+2025-08-09 13:53:25 | ERROR | src.vision.ocr_module | 文本提取失败: (1, 'Error opening data file /opt/homebrew/share/tessdata/chi_sim.traineddata Please make sure the TESSDATA_PREFIX environment variable is set to your "tessdata" directory. Failed loading language \'chi_sim\' Tesseract couldn\'t load any languages! Could not initialize tesseract.')
+2025-08-09 13:53:25 | INFO | __main__ | OCR模块测试完成
+2025-08-09 13:53:25 | INFO | __main__ | 计算机视觉模块测试完成
+2025-08-09 13:53:25 | INFO | __main__ | 系统测试完成
+2025-08-09 13:53:25 | INFO | __main__ | === 程序结束 ===
+2025-08-09 14:13:42 | INFO | src.utils.logger | 日志系统初始化完成
+2025-08-09 14:13:42 | INFO | __main__ | === 小红书数据采集系统启动 ===
+2025-08-09 14:13:42 | INFO | __main__ | 开始系统测试...
+2025-08-09 14:13:42 | INFO | __main__ | 设备配置加载成功: Android Emulator
+2025-08-09 14:13:43 | ERROR | src.automation.appium_controller | 连接Appium服务器失败: Message: An unknown server-side error occurred while processing the command. Original error: The Android SDK root folder '/Users/xiashishi/Library/Android/sdk' does not exist on the local file system. Read https://developer.android.com/studio/command-line/variables for more details
+Stacktrace:
+UnknownError: An unknown server-side error occurred while processing the command. Original error: The Android SDK root folder '/Users/xiashishi/Library/Android/sdk' does not exist on the local file system. Read https://developer.android.com/studio/command-line/variables for more details
+    at getResponseForW3CError (/Users/xiashishi/.npm-global/lib/node_modules/appium/node_modules/@appium/base-driver/lib/protocol/errors.js:1143:9)
+    at asyncHandler (/Users/xiashishi/.npm-global/lib/node_modules/appium/node_modules/@appium/base-driver/lib/protocol/protocol.js:487:57)
+2025-08-09 14:13:43 | WARNING | __main__ | Appium连接测试失败
+2025-08-09 14:13:43 | INFO | __main__ | OCR模块测试完成
+2025-08-09 14:13:43 | INFO | __main__ | 计算机视觉模块测试完成
+2025-08-09 14:13:43 | INFO | __main__ | 系统测试完成
+2025-08-09 14:13:43 | INFO | __main__ | === 程序结束 ===
+2025-08-09 14:15:10 | INFO | src.utils.logger | 日志系统初始化完成
+2025-08-09 14:15:10 | INFO | __main__ | === 基础模块测试开始 ===
+2025-08-09 14:15:10 | INFO | __main__ | 
+--- 开始测试: 配置系统 ---
+2025-08-09 14:15:10 | INFO | __main__ | === 测试配置系统 ===
+2025-08-09 14:15:10 | INFO | __main__ | ✓ 设备配置: Android Emulator
+2025-08-09 14:15:10 | INFO | __main__ | ✓ OCR配置: tesseract - eng
+2025-08-09 14:15:10 | INFO | __main__ | ✓ 视觉配置: PNG
+2025-08-09 14:15:10 | INFO | __main__ | ✓ 采集配置: 延迟范围 [2, 8]
+2025-08-09 14:15:10 | INFO | __main__ | ✓ 配置系统 测试通过
+2025-08-09 14:15:10 | INFO | __main__ | 
+--- 开始测试: OCR模块 ---
+2025-08-09 14:15:10 | INFO | __main__ | === 测试OCR模块 ===
+2025-08-09 14:15:11 | INFO | __main__ | ✓ OCR文本提取完成 (结果: '')
+2025-08-09 14:15:11 | INFO | __main__ | ✓ OCR数字提取完成 (结果: [])
+2025-08-09 14:15:11 | INFO | __main__ | ✓ OCR模块 测试通过
+2025-08-09 14:15:11 | INFO | __main__ | 
+--- 开始测试: 计算机视觉模块 ---
+2025-08-09 14:15:11 | INFO | __main__ | === 测试计算机视觉模块 ===
+2025-08-09 14:15:12 | INFO | __main__ | ✓ 页面类型识别完成 (结果: shop)
+2025-08-09 14:15:12 | INFO | __main__ | ✓ 页面加载验证完成 (结果: True)
+2025-08-09 14:15:12 | INFO | src.vision.vision_module | 找到 8 个 button 元素
+2025-08-09 14:15:12 | INFO | __main__ | ✓ 按钮查找完成 (找到: 8 个)
+2025-08-09 14:15:12 | INFO | __main__ | ✓ 计算机视觉模块 测试通过
+2025-08-09 14:15:12 | INFO | __main__ | 
+--- 开始测试: 数据模型 ---
+2025-08-09 14:15:12 | INFO | __main__ | === 测试数据模型 ===
+2025-08-09 14:15:12 | INFO | __main__ | ✓ 店铺数据模型: 测试店铺
+2025-08-09 14:15:12 | INFO | __main__ | ✓ 商品数据模型: 测试商品
+2025-08-09 14:15:12 | INFO | __main__ | ✓ 内容数据模型: 测试内容
+2025-08-09 14:15:12 | INFO | __main__ | ✓ 数据模型 测试通过
+2025-08-09 14:15:12 | INFO | __main__ | 
+--- 开始测试: 错误处理 ---
+2025-08-09 14:15:12 | INFO | __main__ | === 测试错误处理 ===
+2025-08-09 14:15:12 | INFO | __main__ | ✓ 错误报告创建完成: NetworkError
+2025-08-09 14:15:12 | INFO | __main__ | ✓ 重试判断完成: True
+2025-08-09 14:15:12 | INFO | __main__ | ✓ 错误处理 测试通过
+2025-08-09 14:15:12 | INFO | __main__ | 
+=== 测试完成: 5/5 通过 ===
+2025-08-09 14:15:12 | INFO | __main__ | 🎉 所有基础模块测试通过！
+2025-08-09 14:49:04 | INFO | src.utils.logger | 日志系统初始化完成
+2025-08-09 14:49:04 | INFO | __main__ | === 小红书数据采集系统启动 ===
+2025-08-09 14:49:04 | INFO | __main__ | 开始系统测试...
+2025-08-09 14:49:04 | INFO | __main__ | 设备配置加载成功: V2055A
+2025-08-09 14:49:25 | INFO | src.automation.appium_controller | 成功连接到Appium服务器
+2025-08-09 14:49:25 | INFO | __main__ | Appium连接测试成功
+2025-08-09 14:49:27 | INFO | src.automation.appium_controller | 已断开Appium连接
+2025-08-09 14:49:28 | INFO | __main__ | OCR模块测试完成
+2025-08-09 14:49:28 | INFO | __main__ | 计算机视觉模块测试完成
+2025-08-09 14:49:28 | INFO | __main__ | 系统测试完成
+2025-08-09 14:49:28 | INFO | __main__ | === 程序结束 ===
+2025-08-09 14:50:34 | INFO | src.utils.logger | 日志系统初始化完成
+2025-08-09 14:50:35 | INFO | __main__ | 开始小红书App控制测试...
+2025-08-09 14:50:35 | INFO | __main__ | === 小红书App控制测试 ===
+2025-08-09 14:50:35 | INFO | __main__ | 1. 初始化Appium控制器...
+2025-08-09 14:50:35 | INFO | __main__ | 2. 连接Android设备...
+2025-08-09 14:50:40 | INFO | src.automation.appium_controller | 成功连接到Appium服务器
+2025-08-09 14:50:40 | INFO | __main__ | ✅ 设备连接成功
+2025-08-09 14:50:40 | INFO | __main__ | 3. 启动小红书应用...
+2025-08-09 14:50:48 | INFO | src.automation.appium_controller | 小红书应用启动成功
+2025-08-09 14:50:48 | INFO | __main__ | ✅ 小红书应用启动成功
+2025-08-09 14:50:48 | INFO | __main__ | 4. 等待应用加载...
+2025-08-09 14:50:53 | INFO | __main__ | 5. 截取屏幕截图...
+2025-08-10 14:56:58 | INFO | src.utils.logger | 日志系统初始化完成
+2025-08-10 14:56:58 | WARNING | src.vision.ocr_module | 未检测到商品边界，尝试使用固定分割
+2025-08-10 14:56:59 | ERROR | src.vision.ocr_module | 文本提取失败: (1, 'Error opening data file /opt/homebrew/share/tessdata/chi_sim.traineddata Please make sure the TESSDATA_PREFIX environment variable is set to your "tessdata" directory. Failed loading language \'chi_sim\' Tesseract couldn\'t load any languages! Could not initialize tesseract.')
+2025-08-10 14:56:59 | ERROR | src.vision.ocr_module | 文本提取失败: (1, 'Error opening data file /opt/homebrew/share/tessdata/chi_sim.traineddata Please make sure the TESSDATA_PREFIX environment variable is set to your "tessdata" directory. Failed loading language \'chi_sim\' Tesseract couldn\'t load any languages! Could not initialize tesseract.')
+2025-08-10 14:56:59 | ERROR | src.vision.ocr_module | 文本提取失败: (1, 'Error opening data file /opt/homebrew/share/tessdata/chi_sim.traineddata Please make sure the TESSDATA_PREFIX environment variable is set to your "tessdata" directory. Failed loading language \'chi_sim\' Tesseract couldn\'t load any languages! Could not initialize tesseract.')
+2025-08-10 14:56:59 | ERROR | src.vision.ocr_module | 文本提取失败: (1, 'Error opening data file /opt/homebrew/share/tessdata/chi_sim.traineddata Please make sure the TESSDATA_PREFIX environment variable is set to your "tessdata" directory. Failed loading language \'chi_sim\' Tesseract couldn\'t load any languages! Could not initialize tesseract.')
+2025-08-10 14:56:59 | ERROR | src.vision.ocr_module | 文本提取失败: (1, 'Error opening data file /opt/homebrew/share/tessdata/chi_sim.traineddata Please make sure the TESSDATA_PREFIX environment variable is set to your "tessdata" directory. Failed loading language \'chi_sim\' Tesseract couldn\'t load any languages! Could not initialize tesseract.')
+2025-08-10 14:56:59 | ERROR | src.vision.ocr_module | 文本提取失败: (1, 'Error opening data file /opt/homebrew/share/tessdata/chi_sim.traineddata Please make sure the TESSDATA_PREFIX environment variable is set to your "tessdata" directory. Failed loading language \'chi_sim\' Tesseract couldn\'t load any languages! Could not initialize tesseract.')
+2025-08-10 14:56:59 | INFO | src.vision.ocr_module | 成功提取 0 个商品信息
+2025-08-10 14:59:34 | INFO | src.utils.logger | 日志系统初始化完成
+2025-08-10 14:59:34 | WARNING | src.vision.ocr_module | 未检测到商品边界，尝试使用固定分割
+2025-08-10 14:59:34 | ERROR | src.vision.ocr_module | 文本提取失败: (1, 'Error opening data file /opt/homebrew/share/tessdata/chi_sim.traineddata Please make sure the TESSDATA_PREFIX environment variable is set to your "tessdata" directory. Failed loading language \'chi_sim\' Tesseract couldn\'t load any languages! Could not initialize tesseract.')
+2025-08-10 14:59:34 | ERROR | src.vision.ocr_module | 文本提取失败: (1, 'Error opening data file /opt/homebrew/share/tessdata/chi_sim.traineddata Please make sure the TESSDATA_PREFIX environment variable is set to your "tessdata" directory. Failed loading language \'chi_sim\' Tesseract couldn\'t load any languages! Could not initialize tesseract.')
+2025-08-10 14:59:34 | ERROR | src.vision.ocr_module | 文本提取失败: (1, 'Error opening data file /opt/homebrew/share/tessdata/chi_sim.traineddata Please make sure the TESSDATA_PREFIX environment variable is set to your "tessdata" directory. Failed loading language \'chi_sim\' Tesseract couldn\'t load any languages! Could not initialize tesseract.')
+2025-08-10 14:59:34 | ERROR | src.vision.ocr_module | 文本提取失败: (1, 'Error opening data file /opt/homebrew/share/tessdata/chi_sim.traineddata Please make sure the TESSDATA_PREFIX environment variable is set to your "tessdata" directory. Failed loading language \'chi_sim\' Tesseract couldn\'t load any languages! Could not initialize tesseract.')
+2025-08-10 14:59:35 | ERROR | src.vision.ocr_module | 文本提取失败: (1, 'Error opening data file /opt/homebrew/share/tessdata/chi_sim.traineddata Please make sure the TESSDATA_PREFIX environment variable is set to your "tessdata" directory. Failed loading language \'chi_sim\' Tesseract couldn\'t load any languages! Could not initialize tesseract.')
+2025-08-10 14:59:35 | ERROR | src.vision.ocr_module | 文本提取失败: (1, 'Error opening data file /opt/homebrew/share/tessdata/chi_sim.traineddata Please make sure the TESSDATA_PREFIX environment variable is set to your "tessdata" directory. Failed loading language \'chi_sim\' Tesseract couldn\'t load any languages! Could not initialize tesseract.')
+2025-08-10 14:59:35 | INFO | src.vision.ocr_module | 成功提取 0 个商品信息
+2025-08-10 14:59:53 | INFO | src.utils.logger | 日志系统初始化完成
+2025-08-10 14:59:53 | WARNING | src.vision.ocr_module | 未检测到商品边界，尝试使用固定分割
+2025-08-10 14:59:55 | INFO | src.vision.ocr_module | 成功提取 0 个商品信息
+2025-08-10 15:06:08 | INFO | src.utils.logger | 日志系统初始化完成
+2025-08-10 15:06:09 | INFO | src.vision.ocr_module | 成功提取 3 个商品信息
+2025-08-10 15:06:15 | INFO | src.utils.logger | 日志系统初始化完成
+2025-08-10 15:06:16 | INFO | src.vision.ocr_module | 成功提取 3 个商品信息
+2025-08-10 15:08:24 | INFO | src.utils.logger | 日志系统初始化完成
+2025-08-10 15:08:25 | INFO | src.vision.ocr_module | 成功提取 3 个商品信息
+2025-08-10 15:10:29 | INFO | src.utils.logger | 日志系统初始化完成
+2025-08-10 15:10:30 | INFO | src.vision.ocr_module | 成功提取 3 个商品信息
+2025-08-10 15:16:37 | INFO | src.utils.logger | 日志系统初始化完成
+2025-08-10 15:16:37 | INFO | src.vision.ocr_module | 设置TESSDATA_PREFIX环境变量: /opt/homebrew/share/tessdata
+2025-08-10 15:16:37 | INFO | src.vision.ocr_module | OCR语言配置验证成功: chi_sim
+2025-08-10 15:16:37 | WARNING | src.vision.ocr_module | OCR基本功能测试失败: (1, 'Error opening data file /opt/homebrew/share/tessdata/chi_sim.traineddata Please make sure the TESSDATA_PREFIX environment variable is set to your "tessdata" directory. Failed loading language \'chi_sim\' Tesseract couldn\'t load any languages! Could not initialize tesseract.')
+2025-08-10 15:16:37 | INFO | src.vision.ocr_module | 回退到英文OCR模式
+2025-08-10 15:16:38 | INFO | src.vision.ocr_module | 成功提取 3 个商品信息
+2025-08-10 15:16:38 | INFO | src.vision.ocr_module | OCR语言配置验证成功: chi_sim
+2025-08-10 15:16:38 | WARNING | src.vision.ocr_module | OCR基本功能测试失败: (1, 'Error opening data file /opt/homebrew/share/tessdata/chi_sim.traineddata Please make sure the TESSDATA_PREFIX environment variable is set to your "tessdata" directory. Failed loading language \'chi_sim\' Tesseract couldn\'t load any languages! Could not initialize tesseract.')
+2025-08-10 15:16:38 | INFO | src.vision.ocr_module | 回退到英文OCR模式
+2025-08-10 15:18:21 | INFO | src.utils.logger | 日志系统初始化完成
+2025-08-10 15:18:21 | INFO | src.vision.ocr_module | 设置TESSDATA_PREFIX环境变量: /opt/homebrew/share/tessdata
+2025-08-10 15:18:21 | INFO | src.vision.ocr_module | OCR语言配置验证成功: eng
+2025-08-10 15:18:22 | INFO | src.vision.ocr_module | 成功提取 3 个商品信息
+2025-08-10 15:18:22 | INFO | src.vision.ocr_module | OCR语言配置验证成功: eng
+2025-08-10 15:51:36 | INFO | src.utils.logger | 日志系统初始化完成
+2025-08-10 15:51:36 | INFO | src.vision.ocr_module | 使用项目内tessdata目录: /Users/xiashishi/github/xiaohongshu/projects/getproductsdata/data/tessdata
+2025-08-10 15:51:36 | INFO | src.vision.ocr_module | ✓ 项目内中文语言包可用
+2025-08-10 15:51:36 | INFO | src.vision.ocr_module | OCR语言配置验证成功: chi_sim
+2025-08-10 15:51:38 | INFO | src.vision.ocr_module | 成功提取 3 个商品信息
+2025-08-10 15:51:38 | INFO | src.vision.ocr_module | 使用项目内tessdata目录: /Users/xiashishi/github/xiaohongshu/projects/getproductsdata/data/tessdata
+2025-08-10 15:51:38 | INFO | src.vision.ocr_module | ✓ 项目内中文语言包可用
+2025-08-10 15:51:38 | INFO | src.vision.ocr_module | OCR语言配置验证成功: chi_sim
+2025-08-10 15:57:23 | INFO | src.utils.logger | 日志系统初始化完成
+2025-08-10 15:57:23 | INFO | src.vision.ocr_module | 使用项目内tessdata目录: /Users/xiashishi/github/xiaohongshu/projects/getproductsdata/data/tessdata
+2025-08-10 15:57:23 | INFO | src.vision.ocr_module | ✓ 项目内中文语言包可用
+2025-08-10 15:57:23 | INFO | src.vision.ocr_module | OCR语言配置验证成功: chi_sim
+2025-08-10 15:57:25 | INFO | src.vision.ocr_module | 成功提取 3 个商品信息
+2025-08-10 15:57:26 | INFO | src.vision.ocr_module | 使用项目内tessdata目录: /Users/xiashishi/github/xiaohongshu/projects/getproductsdata/data/tessdata
+2025-08-10 15:57:26 | INFO | src.vision.ocr_module | ✓ 项目内中文语言包可用
+2025-08-10 15:57:26 | INFO | src.vision.ocr_module | OCR语言配置验证成功: chi_sim

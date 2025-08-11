@@ -1,0 +1,50 @@
+{
+  "batch_id": "batch_1754880202",
+  "start_time": "2025-08-11T10:43:22.371671",
+  "competitors_count": 2,
+  "results": [
+    {
+      "xiaohongshu_id": "26960695241",
+      "task_id": "task_20250811_104322_1378",
+      "collection_time": "2025-08-11T10:43:28.541311",
+      "success": true,
+      "error_message": null,
+      "shop_data": {
+        "xiaohongshu_id": "26960695241",
+        "collection_time": "2025-08-11T10:44:18.351717",
+        "data_collection_success": true,
+        "screenshot_path": "shop_data_26960695241_20250811_104418.png"
+      },
+      "products": [],
+      "duration_seconds": 63.262374,
+      "returned_to_home": true,
+      "competitor_name": "测试竞争对手A",
+      "batch_index": 1
+    },
+    {
+      "xiaohongshu_id": "6225633969",
+      "task_id": "task_20250811_104322_1378",
+      "collection_time": "2025-08-11T10:45:31.809940",
+      "success": true,
+      "error_message": null,
+      "shop_data": {
+        "xiaohongshu_id": "6225633969",
+        "collection_time": "2025-08-11T10:46:24.278360",
+        "data_collection_success": true,
+        "screenshot_path": "shop_data_6225633969_20250811_104624.png"
+      },
+      "products": [],
+      "duration_seconds": 70.224169,
+      "returned_to_home": true,
+      "competitor_name": "竞争对手B",
+      "batch_index": 2
+    }
+  ],
+  "summary": {
+    "successful": 2,
+    "failed": 0,
+    "total_products": 0,
+    "total_duration": 199.674667
+  },
+  "end_time": "2025-08-11T10:46:42.046338"
+}

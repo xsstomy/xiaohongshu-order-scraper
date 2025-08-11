@@ -1,0 +1,26 @@
+{
+  "batch_id": "batch_1754882756",
+  "timestamp": "2025-08-11T11:25:56.253730",
+  "summary": {
+    "successful": 2,
+    "failed": 0,
+    "total_products": 0,
+    "total_duration": 287.503771
+  },
+  "competitors": [
+    {
+      "name": "测试竞争对手A",
+      "xiaohongshu_id": "26960695241",
+      "success": true,
+      "products_count": 0,
+      "error": null
+    },
+    {
+      "name": "竞争对手B",
+      "xiaohongshu_id": "6225633969",
+      "success": true,
+      "products_count": 0,
+      "error": null
+    }
+  ]
+}
